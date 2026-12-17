@@ -85,7 +85,16 @@ func (g *Game) handleInput() { //handle user input for jumping
 func (g *Game) update() { //update game state, including player jump and obstacle movement
 	// 1. Handle Jump Physics (Parabolic arc)
 	if g.isJumping { //handle the jump physics if the player is currently jumping
-		jumpArc := []int{ground, ground - 1, ground - 2, ground - 3, ground - 3, ground - 2, ground - 1, ground}
+		jumpArc := []int{
+			ground,
+			ground - 1,
+			ground - 2,
+			ground - 3,
+			ground - 3,
+			ground - 2,
+			ground - 1,
+			ground,
+		}
 		g.playerY = jumpArc[g.jumpStage]
 		g.jumpStage++
 		if g.jumpStage >= len(jumpArc) {
@@ -134,7 +143,8 @@ func (g *Game) draw() { //draw the current game state onto the terminal screen
 	}
 
 	// Place Player (🐹 represents our runner gopher!)//update player position on the grid based on current Y and X coordinates
-	if g.playerY >= 0 && g.playerY < height { //ensure player Y position is within the grid boundaries
+	if g.playerY >= 0 &&
+		g.playerY < height { //ensure player Y position is within the grid boundaries
 		grid[g.playerY][g.playerX] = '🐹'
 	}
 
@@ -146,9 +156,12 @@ func (g *Game) draw() { //draw the current game state onto the terminal screen
 	}
 
 	// Render the frame onto the terminal screen//draw the current game state
-	clearScreen()                                                  //clear the terminal screen before rendering the new frame
-	fmt.Printf("Score: %d | Controls: [SPACE] to Jump\n", g.score) //display the current score and controls at the top of the screen
-	for _, row := range grid {                                     //iterate through each row of the grid and print it to the terminal
+	clearScreen() //clear the terminal screen before rendering the new frame
+	fmt.Printf(
+		"Score: %d | Controls: [SPACE] to Jump\n",
+		g.score,
+	) //display the current score and controls at the top of the screen
+	for _, row := range grid { //iterate through each row of the grid and print it to the terminal
 		fmt.Println(string(row))
 	}
 }
