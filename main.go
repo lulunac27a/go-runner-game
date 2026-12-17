@@ -45,11 +45,17 @@ func main() { //main function, entry point of the game
 		speed:     80 * time.Millisecond,
 	}
 
-	clearScreen()                                                //clear the terminal screen before showing the start menu
-	fmt.Println("=== GO TERMINAL RUNNER ===")                    //display the game title
-	fmt.Println("Press SPACE to Jump. Avoid the '▲' obstacles!") //display instructions
-	fmt.Println("Press any key to START...")                     //prompt user to start the game
-	keyboard.GetKey()                                            //wait for user to press any key before starting the game
+	clearScreen() //clear the terminal screen before showing the start menu
+	fmt.Println(
+		"=== GO TERMINAL RUNNER ===",
+	) //display the game title
+	fmt.Println(
+		"Press SPACE to Jump. Avoid the '▲' obstacles!",
+	) //display instructions
+	fmt.Println(
+		"Press any key to START...",
+	) //prompt user to start the game
+	keyboard.GetKey() //wait for user to press any key before starting the game
 
 	// Capture jump keys asynchronously
 	go game.handleInput() //start listening for jump inputs asynchronously
@@ -61,8 +67,10 @@ func main() { //main function, entry point of the game
 		time.Sleep(game.speed) //control game speed
 	}
 
-	clearScreen()                                        //clear the screen before showing game over message
-	fmt.Printf("🧱 GAME OVER! 🧱\n")                       //display game over message
+	clearScreen() //clear the screen before showing game over message
+	fmt.Printf(
+		"🧱 GAME OVER! 🧱\n",
+	) //display game over message
 	fmt.Printf("Final Score: %d points\n\n", game.score) //display final score
 }
 
@@ -73,7 +81,8 @@ func (g *Game) handleInput() { //handle user input for jumping
 			break
 		}
 		// Jump triggers on Spacebar or 'w' key
-		if key == keyboard.KeySpace || char == 'w' { //check if the pressed key is Spacebar or 'w'
+		if key == keyboard.KeySpace ||
+			char == 'w' { //check if the pressed key is Spacebar or 'w'
 			if !g.isJumping { //initiate jump if not already jumping
 				g.isJumping = true
 				g.jumpStage = 0
@@ -150,7 +159,8 @@ func (g *Game) draw() { //draw the current game state onto the terminal screen
 
 	// Place Obstacles (▲ spikes)//update obstacle positions on the grid
 	for _, obsX := range g.obstacles { //iterate through all obstacles to update their positions on the grid
-		if obsX >= 0 && obsX < width { //ensure obstacle X position is within the grid boundaries
+		if obsX >= 0 &&
+			obsX < width { //ensure obstacle X position is within the grid boundaries
 			grid[ground][obsX] = '▲'
 		}
 	}
@@ -170,7 +180,11 @@ func clearScreen() { //clears the terminal screen based on the operating system
 	// Clears terminal cleanly based on OS
 	var cmd *exec.Cmd
 	if runtime.GOOS == "windows" { //check if the operating system is Windows
-		cmd = exec.Command("cmd", "/c", "cls") //execute the Windows command to clear the terminal
+		cmd = exec.Command(
+			"cmd",
+			"/c",
+			"cls",
+		) //execute the Windows command to clear the terminal
 	} else { //for non-Windows operating systems, use the "clear" command to clear the terminal
 		cmd = exec.Command("clear")
 	}
