@@ -2,6 +2,11 @@
 
 This is a runner game written in Go.
 
+### Features
+
+- Scoring system
+- Terminal interface
+
 ### Getting Started
 
 1. Clone the repository.
